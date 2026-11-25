@@ -1,0 +1,396 @@
+# Village Sim — Changelog
+
+All notable changes to the village. Format follows Keep a Changelog: work in progress sits under `Unreleased` at the top, then dated releases, newest first. Each release is one build. The saved village is preserved across every release — no build resets it, changes its age, path, enacted laws, or unlocked techs.
+
+Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releases/` (versioned releases with per-version notes).
+
+## Unreleased
+
+## v0.32.4 — 2026-11-24: Repairs fixed
+
+Albert: "Yes, fix the repairs." Diagnosis (checked against the code, correcting an earlier claim): wood was never the blocker — repair work never checked the stores at all, raising condition regardless and deducting a token 1 wood at completion only if stock happened to exist, so a repair at Wood 0 finished for free while the building card quoted a higher bill. The real starvation was assignment: a builder only picked up repairs when nothing at all was being built, the repair queue was only filled by explicit player orders, and the morning queue pass would drag any villager off any task. In a constantly-building town, damaged and ruined buildings simply waited forever. The saved village is preserved untouched.
+
+### Fixed
+- Repairs are self-maintaining now: every morning, after the day's decay, ruined buildings and the worst damage (below 55% condition, up to five new entries a morning, worst first) join the repair queue on their own — no order needed. The morning round says what it added in the village log.
+- Builders interleave repairs with construction instead of treating them as a quiet-day fallback: a builder who comes free takes the queue's head before raising anything new when it is a ruin or badly damaged, or while fewer than half the builders are on repairs; the queue also outranks a new build site in a builder's own job choice. The morning queue pass no longer drags farmers and haulers off their work — it takes builders not currently raising a building, then idle hands — except that a ruin pulls one builder off a build site, because a ruined building does nothing for anyone until it is mended.
+- The repair bill is honest and real: the cost is reckoned from the damage as it stood when the round of work began — the same figure the building card quotes — and is actually drawn from the stores when the work finishes (recorded in the resource flows, and named in the completion log line). If the stores cannot cover it, the work stops a whisker short of done (98.9%), the building stays on the queue, the pause is logged once a day, and the repair resumes the moment the stores recover. A repair is never finished for free again.
+- A repairer whose building was finished by someone else now notices and moves on instead of hammering a sound building forever.
+
+### Changed
+- The queue count is visible: the top bar shows "Repairs N" (with the worst building named in its accessible label) whenever the queue is non-empty, the Defense panel heading counts the waiting buildings, and the Land & Craft upkeep note reports the queue and links the thought to the Defense panel.
+- The building card's repair button drops the word "about": the quoted figure is the real bill, drawn at completion. When the stores are short it says so plainly — "the work will wait for materials" — with a short note explaining the wait instead of letting the repair silently complete free. The Defense panel's empty-queue copy now describes the morning round instead of implying the player must add every building by hand.
+- "Order repairs" (Land & Craft) now also puts the buildings it sends hands to onto the repair queue, so the count and the Defense list reflect work the player ordered.
+- An about line now sits at the bottom of the panel column: the release version in the semver scheme (v0.32.4 for this release — a patch bump, as a fix), © 2026 Zaat, and a link to the GitHub repo (github.com/Zaat/village-builder). Small and out of the way of the map and HUD; the version is a named constant in the client, bumped as releases ship.
+
+## v0.32.3 — 2026-11-24: Hangout spots
+
+Albert, on villagers standing at the centre: "Shouldn't they have a more realistic 'hang out' spot? Or even just chill at home?" The saved village is preserved untouched.
+
+### Changed
+- The square is a place villagers visit, not live at: the lingerer cap drops from a sixth of the town to a tenth (25 → 15 places at 150 folk), and every square visit starts a personal 50–95-second cooldown, so nobody can re-roll the square the moment they leave.
+- Free time spills to real hangouts: the spot list grows from well/park/fountain/tavern to also cover the market stalls, the bakery, the library and temple steps, and the dock, with longer stays.
+- Staying home is a first-class daytime choice ("Chilling at home", "Pottering at home", 10–22-second stays, weighted toward homebodies and elders) instead of the fallback that never won.
+
+### Added
+- A "Where the town is right now" section at the top of the Town panel: the square's crowd against its places, how many folk are at home, and the busiest other spots at a glance. The Diagnostics census and its export count the at-home folk too.
+- Festivals still fill the square by design.
+
+Verified live in the audit probe against a copy of the real save (Day 331–340, 150 folk): before sustained running, 61 villagers were "Lingering at the square" against the new cap of 15 (crowd inherited from the old rules); after ~8 sim days at 32× speed, lingering fell to 16 — at the cap — while the square's remaining crowd was 71 "Playing & celebrating" (Summer festival season; by design). The Town-panel section rendered live numbers; the census printed the new at-home line ("1 is at home right now — Petra 741"). No console errors. Advisory: the two HUD strips scroll sideways at phone width (pre-existing; Albert explicitly chose horizontal scrolling for those strips).
+
+## v0.32.2 — 2026-11-24: Election button fixed
+
+Albert: "Not sure hold an election now button works, nothing seems to happen when I press it." Diagnosis on his actual save (a democracy — Clover, term 28): the election DID run, but its only trace was one line in a 6-slot decisions list and a 40-entry village log that churns with the day's work spam, so the result scrolled away almost immediately; there was no result line, no chime and no chronicle entry, and when the same mayor was re-elected the only visible changes were the term number and the next-election date. A second, latent bug: under a monarchy the button still ran a full election, which would ballot a new mayor over the crowned ruler and reset the crown's no-elections horizon (day + 3650) to day + 12. The saved village is preserved untouched.
+
+### Fixed
+- A held election now announces itself: a result line appears under the button naming the winner, the term, the council and the next election day — and it says "re-elected" when the incumbent is returned, or who they succeeded when the office changes hands. A chime sounds, and the election is written to the chronicle as well as the village log, so it stays in the town's remembered history instead of scrolling away.
+- `holdElection` returns its outcome to the caller and refuses to run under a crown; the daily tick already skipped elections under a monarchy, and now the button honours the same rule instead of silently breaking it.
+
+### Changed
+- Under a monarchy the Government section no longer shows a dead election button or a meaningless "next election day": it explains in plain words that the ruler rules for life, that the succession decides what comes next, and that elections return by setting the crown aside in the Realm panel.
+
+## v0.32.1 — 2026-11-24: Resources at a glance
+
+Albert: "It kind of sucks not being able to see the resources at a glance." Confirmed on a phone: the header strip was about 1,200px wide in a ~374px viewport, so Wood, Stone, Food and Coins scrolled off after "Folk 26/…" and the other five stores hid behind the "All stores" expander. The saved village is preserved untouched.
+
+### Changed
+- The header's first strip now carries only the day/season/weather, folk and the age button. Below it sits a dedicated resources bar: all eight stores — wood, stone, food, iron, clay, herbs, gems, scrap — plus the treasury coins, always visible with no sideways scrolling and no expander. On a phone it is a compact 5-over-4 grid of small cells; on wider screens a single row of nine. The "All stores" toggle is gone.
+- Shortages read instantly: wood or stone at zero and food under two days of suppers turn their cell red. The food cell also shows how many days of suppers the store holds (the town eats about half a unit per villager a day), and the coins cell names the economy phase (Barter, Coinage…). Every cell keeps a plain-language accessible name, e.g. "Food: 112 — about 1 days of suppers left. Critically low".
+- Discovered resources, town phase, mined and recycled totals moved to one slim "Found:" line under the bar that still opens Land & Craft; the full resource story remains in that panel.
+- The header now refreshes when any store changes, not just wood/stone/food, so the bar never lags behind the real stores.
+
+## v0.32.0 — 2026-11-24: Save slots & files
+
+Albert, worried his Day-324 Imperial town might be broken and asking how to start a new village, asked to park the current village in a slot "just in case" — and then for the full real-game treatment: multiple slots AND file management. Both shipped. The existing village is preserved untouched: it is still exactly where it always was, now known as slot 1 (verified live: Day 324, 135 folk, Imperial Age).
+
+### Added
+- Five save slots on the server (the old single-slot table is migrated in place — its CHECK (id = 1) constraint is gone, its row carried over, and each slot gains a label and a day/population/age summary so the slots screen can describe a village without loading it). New actions: listSlots, copySlot, renameSlot; loadSave / saveVillage / clearSave now take a slot.
+- A "Save slots & files" section in the Town panel's Village settings: every slot shows its name, day, population, age and last-saved time. The village on screen lives in the active slot and autosaves there. Per slot: Load (the on-screen village is saved to its own slot first, so switching never loses a town), "Back up current village here" (two-tap confirm before overwriting an occupied slot), "Start a new village here" for empty slots, Export file, Delete (two-tap), and Rename.
+- File export/import: export the current village or any slot's village as a .json file; import reads and validates a file first and shows what it holds (day, folk, age) with an explicit confirm before it replaces the active slot's village — a wrong file changes nothing.
+- "Start a new village" now replaces only the active slot and says so; the other slots and exported files are untouched, which makes founding fresh safe once a backup exists.
+
+### Changed
+- Turning Persistence off no longer deletes the save: it pauses the autosave, and saved slots stay saved (they are deliberate saves now, deleted only from the slots screen).
+
+## v0.31.4 — 2026-11-24: News ticker fix
+
+Albert: "The news is kind of useless as it's cut off. Perhaps we can move to another area or figure out how to clean that up." No sim or save changes.
+
+### Changed
+- The old ticker (a single truncated span, full text only in a hover title) is replaced by an expandable news strip: a toggle button reveals the 10 most recent day-stamped events in full with wrapping text, plus a "Full log" button jumping to the Town panel, whose log section is retitled "Village news — the full log".
+
+Verified in code; the exit build/audit confirms compile and rendering.
+
+## v0.31.3 — 2026-11-24: HUD compaction
+
+Albert: "Do we really need 8 lines before the village view? This is on mobile. Some horizontal scrolling is not bad if it can improve this. Perhaps we can compact some things or make the GUI just more streamlined and clean." The saved village is preserved untouched.
+
+### Changed
+- The header is now a game-style HUD: two slim single-line strips — day/season/folk, the four stores and the age on the first; pause, the speed slider and presets, Tools on the second — that scroll sideways on a phone instead of wrapping.
+- The coach, the new-age notice and the village news are each one line (the coach shows its headline and expands to the full wording on tap); the first-days guide collapsed into a one-line progress strip whose checklist opens on tap.
+- The map grew from 68% to 74% of the phone screen height — four slim lines before the map (essentials strip, speed strip, coach line, news ticker), verified in the live audit probe at phone width.
+
+Caveat: the two HUD strips scroll sideways at phone width by design (Albert explicitly allowed it); on the narrowest screens the coach's action button label can ellipsis at its 42vw cap (cosmetic only). Albert's verdict: "It's a little better. Slightly worse layout overall with the scrolling but cleaner."
+
+## v0.31.2 — 2026-11-24: Full-screen button fixed
+
+Albert reported the map's Full screen button did nothing on his phone. Diagnosis: the button called only the standard `requestFullscreen()`, which iPhone Safari doesn't offer for page elements at all, and the failure was swallowed silently; the code never checked for the webkit-prefixed variant, never handled a refused request, and the map frame had no fullscreen sizing — its 68dvh phone height would have kept it part-height even where the call worked. The saved village is preserved untouched.
+
+### Fixed
+- The button now tries the standard fullscreen call, then Safari's webkit-prefixed one, and listens for both change events. Where no fullscreen call exists — or the request is refused, as an embedding frame can refuse it — the map frame stretches over the whole screen as a fixed overlay instead, with a short note on the map saying that's what happened; nothing fails silently anymore. Escape or the button again shrinks it back, and the frame's ResizeObserver widens the view to the bigger window in both modes.
+- In true fullscreen the frame now fills the screen completely (`:fullscreen` sizing in the stylesheet) instead of keeping its in-page height.
+
+### Changed
+- The button is now a small icon-only corner button (⛶ / ✕), the way games do it — no text label taking map space, on phones especially. Its accessible name still says exactly what it does.
+
+## v0.31.1 — 2026-11-24: Villager chat fixed
+
+Albert reported the one-to-one villager chat unusable: he wrote a question, saw no reply, and the selection (and with it the chat) went away. Diagnosis found the conversation lived only inside the selected-villager card — any map tap, Escape, panel switch, or the villager dying or leaving unmounted it — reopening wiped the log, the reply call had no timeout or thinking state and failed silently, the fallback line silently impersonated a real answer, and the villager dossier could exceed the server's 4000-character cap (a long backstory failed every send). The saved village is preserved untouched.
+
+### Fixed
+- The chat is now a dock pinned at the top of the panel column, outside the selected-villager card and every panel: map taps, deselection and panel switches can no longer unmount it. Each villager's conversation is kept in the world and saved with the village (bounded: last 24 conversations, 80 lines each), so reopening — or reloading — picks it up where it left off; a reply that lands while you're looking elsewhere is still there.
+- A reply now shows a visible "thinking…" state and is bounded by a 45-second timeout. When the villager's fuller voice can't be reached (guest on a shared page, a dropped connection, a timeout), the reason is shown in plain words, the villager still answers from their own state, and that line is labelled as their own words rather than impersonating a model reply. "Try again" re-asks, and the real reply takes the fallback line's place.
+- The dossier is trimmed to fit the server's cap: the backstory is shortened to whatever room remains instead of the whole send being rejected.
+- A chat closes cleanly when its village does (new village, entering or leaving the Verify scenario).
+
+### Added
+- Suggestions villagers raise in chat are captured: the chat action now also returns a short suggestion when the villager voices one, and the town keeps it as a living idea in the Town ideas list (discussable, votable) and as a "Heard in conversation" entry in the Realm concerns roll-up, credited to the villager — so "how are you finding the village, what could be improved" no longer vanishes with the chat.
+
+## v0.31.0 — 2026-11-24: The coach acts, the header fits, recovery proven
+
+Albert's review of v0.30.0 found the coach recommending a 10-wood Recycling Yard while Wood was 0, the header hiding Food 0 / Stone 0 / the Max chip off a scrolling edge, and all 35 Build cards disabled with no clickable way to recover. This release answers all of it. The saved village is preserved untouched.
+
+### Fixed
+- The boom-bust famine cycle: road arrivals were gated on a flat "3 food in store" — a handful of units — checked every few seconds, so the moment a starving town scraped together any food at all, newcomers poured in faster than its farms could feed them and the town sawtoothed between feast and collapse. Arrivals (road and seaplane) now require a real surplus: two full days of food in store (two and a half on Survival terms), so growth follows the farms instead of outrunning them.
+- The Diagnostics ledger scrolled sideways on phones; on small screens it now renders as stacked day cards (day, stores start → end, net, produced/consumed by source), with the full table kept on wider screens.
+
+### Changed
+- The coach is short and acts: one or two lines, blockers ordered by survival (food before stone before timber), and it names the cheapest action the town can actually take right now — with a one-tap button that posts it as a work order (Forage & fish, Quarry stone, Chop wood, Order a Recycling Yard, Order a house). It no longer advises building what the stores cannot pay for.
+- The header fits: the day, folk, Wood, Stone, Food, Coins and the age button wrap in full view and never hide off a scrolling edge. Iron, clay, herbs, gems, scrap and discoveries live behind an "All stores" expander; sound, Perf, Diag, Quality, Photo and Keys behind a "Tools" expander. Pause, the speed slider and the 1×/2×/4×/Max chips stay on screen at all times.
+- The Silkscreen typeface is self-hosted (OFL, woff2 bundled with the page) instead of loaded from Google Fonts — no third-party request to fail or stall.
+
+### Added
+- Build panel recovery row: one-tap gather orders (Chop wood · Forage & fish · Quarry stone) at the top of the Build panel, plus an "Affordable only" filter that hides locked and unaffordable cards, with an honest empty note when nothing can be afforded.
+- The Verify scenario can now seed any age from Imperial onward — Industrial, Modern, Future, and a Space Age seed with the Launch Pad standing and Spaceflight mastered — so the later ages (train, cars, seaplanes, rockets) can be exercised without a real town surviving to them. The advance trigger names whichever age is next.
+
+### Verified
+- Recovery soak, headless through the real engine on a copy of the actual Day-171 save (19 folk, Wood 0, Stone 0, Food 0, scrap 727): before the arrival fix, the town ballooned 19 → 53 folk on a day's food and collapsed back; after it, the town stabilises, and following the coach's own buttons (forage → quarry → chop) it recovers over 25 days to 33 folk with stone back at 18–22 and food holding around a day and a half — a hard hole climbed out of, not a free pass.
+
+## v0.30.0 — 2026-11-24: Stone soft-lock fix, the coach, photo capture fix
+
+### Fixed
+- The stone soft-lock: rock outcrops were finite — a mined-out rock was gone forever — while every way back to stone (Mining Camp, Mine Shaft, Recycling Yard, Kiln) was itself priced in stone, so a long-lived town could strand itself at zero stone with hundreds of scrap it could not use. Three ways back now exist: the Recycling Yard is framed from wood, clay and scrap (no stone) and its sorters turn scrap into stone again; the hills shed fresh rock outcrops on rocky and hill ground over time, and miners quarry those directly; and if stone sits at zero a full day with no Yard standing, the council orders a one-time emergency salvage (24 scrap → 4 stone, once per empty spell, recorded in the chronicle and Diagnostics).
+- High-resolution photo capture silently doing nothing on phones: at the wider zooms the fixed 3× offscreen canvas exceeded iOS Safari's canvas limits (~4096px a side / ~16.7M px), the encoder returned a null blob, and the code swallowed it. The capture scale now steps down to fit the device's limits, a refused encode falls back to a data-URL download, the download link is clicked from inside the document, and the photo bar reports success or the reason it failed.
+
+### Added
+- The coach: one quiet, dismissible "Next step" line that appears only while the town is stalled — driven by the same live state the Diagnostics ledger watches. It names the single most urgent blocker (no way back to stone, food under a day and a half, out of timber, an age whose nearest unmet mark has stood for ten days, every roof full, no research being pursued) and what to do about it. Dismissing silences that blocker for six days; a different blocker speaks at once. When the town is moving, it says nothing.
+
+## v0.29.0 — 2026-11-24: Map fills the screen + speed slider
+
+### Changed
+- The map fills the screen: the old 1152px page cap is gone — the layout is full-width and a full viewport tall on desktop, with the side panel scrolling on its own beside the map instead of pushing it down the page. On mobile the map is 68% of the screen height instead of the old fixed 34:21 letterbox (~226px tall on a phone).
+- The view window follows the map frame's shape: rows and columns come from the frame's aspect (measured live), so a tall phone frame shows more rows and a wide desktop frame more valley. Tiles stay the same size; the frame simply shows more of the world.
+- Valley zoom now fits the whole valley to the frame exactly, and pinch/wheel zoom can pull back to that same fit — the full 96×64 valley is seeable at once for the first time.
+- A "⛶ Full screen" button in the map's corner fills the whole screen with the map (Esc or the button leaves); the view widens to the screen's shape automatically.
+- Renderer detail now follows the zoom factor (tile size on screen) instead of the window's column count, so a wide frame at Town zoom keeps its detailed rendering instead of dropping to silhouettes.
+
+### Added
+- Speed slider: simulation speed is now a continuous multiplier from ¼× to 32× Max on a logarithmic slider (42 fine detents — small increments at the slow end), with a live readout and the 1× / 2× / 4× presets kept as one-tap chips plus a Max chip. High multipliers step the simulation in slices no larger than the old 4× step, so folk never tunnel through targets; the top of the range runs as fast as the device honestly can.
+
+## v0.28.0 — 2026-11-24: UI overhaul + Space Age
+
+Albert: "Let's overhaul the UI so that it's much cleaner and easier to navigate and read, a lot less clutter. Especially on mobile. Also easier to pinch and zoom and pan and stuff. More intuitive." — and, in the same session: "when will have space age and rockets launching? Cars and trains and planes and everything?" The saved village is preserved untouched.
+
+### Changed
+- The 15 panel tabs are grouped five ways — Build, Town, People, World, More — with only the open group's panels beneath, so the navigation reads as five words instead of fifteen.
+- The header is two slim sideways-scrolling strips (day/stores/age, then sound/speed/tools); extended resources fold into the first strip. Camera arrows and the keyboard hint step aside on phones.
+- The map pans by dragging with any finger and zooms continuously by pinch (the world point under the fingers stays pinned, settling onto the nearest named view on release) and by mouse wheel toward the cursor; a plain tap still selects and orders.
+
+### Added
+- The Space Age, past Future: research Spaceflight, raise the Launch Pad, and rockets really launch on a pillar of fire — every third leaves a satellite that feeds the town's research daily.
+- Transport from the Industrial Age on: the valley train runs the town's longest road end to end; villagers with a long walk hail motor cars (Automobiles research) that fetch, carry and drop them; seaplanes (Aviation) splash down at the dock bringing settlers and trade.
+- A Machines & Space Program section in the Ages panel.
+
+Verified: probe live — grouped nav opens, zoom buttons step Town → Close-up with the readout updating, compact mobile header, Launch Pad card correctly gated "Opens in the Space Age" on the Classical save. Space systems verified headlessly through the real engine (16 checks): launch pad places, 38 rockets launched across the soak with one observed in flight, satellites aloft, train spawned on a 33-tile road and ran its line, 22 car rides completed, seaplane completed 7 flights, no vehicle wedged after a two-day soak. Limits: pinch verified by code path only (the probe cannot synthesize multi-touch); the two header strips are deliberate sideways scrollers (0px page overflow).
+
+## v0.27.0 — 2026-11-08: Spread the gathering out
+
+Centre clustering fix (inspection 2ed61720), plus two panel rough edges Albert flagged in the same pass. The saved village is preserved untouched.
+
+### Changed
+- Idle leisure only sends villagers to the plaza when it is paved/dressed; the old unconditional fallback that routed every idle villager to the bare plaza tile is gone — otherwise free time goes home, to a friend's doorstep, the well, or the park.
+- Plaza rendezvous spread across the whole plaza rect and along Main Street's frontage instead of the single centre tile, with a cap on concurrent lingerers (a sixth of the town, minimum 5) so overflow spills to the town's other gathering spots — the quieter of two sampled spots wins, so no single well or green becomes the new pile-up.
+- A second gathering anchor as the town grows: district hearts past Old Town, plus any well, park, fountain or tavern standing well away from the centre, all act as gathering spots for leisure and for children's play. Plain play spreads the same way; festivals and celebrations still gather at the square, as they should.
+- Build panel: unaffordable and locked cards no longer fade the whole card — the building's name and its full cost stay at full contrast, and only the small action line at the card's foot ("Stores short" / "Locked") is greyed.
+- Realm panel: the Work orders section now sits at the top of the panel, ahead of Concerns, so the order buttons are in reach without scrolling the panel's inner scroll.
+
+### Added
+- A "Why are they here?" census in the Diagnostics view (and in the diagnostics export): everyone within a short walk of the square, bucketed by what they are actually doing there (working, chatting, hauling to storage, lingering at the square, playing & celebrating…), the square's dressing level and lingerer count against its cap, and a "Gathered elsewhere" line counting folk at the other gathering spots.
+
+Verified live in the probe on a copy of the saved village: the census rendered with real buckets and counts; on an ordinary day (Day 68, sandbox copy grown to 109 folk) the square held 11 of its 18 lingerer places with only 27 of 109 folk near the centre, while a festival day still filled the square by design (39 lingerers) — the cap governs everyday leisure, not celebrations. The "Gathered elsewhere" line showed folk at the Hillfoot district heart and the taverns. Build cards confirmed legible against the before-capture (names and costs at full contrast, only the action line muted) and the Work orders section confirmed first in the Realm panel with its buttons on screen. Audit verdict pass: no console errors, no unreachable controls, zero mobile overflow; the saved village carried over untouched (Day 62, Folk 56/104).
+
+## v0.26.0 — 2026-11-08: Interface polish, village square, Harvest Moon warmth, combat rework
+
+Interface polish from the Nov 8 review (inspection e904a191), plus the village square, Harvest Moon vibe, and combat rework sent in while the build ran.
+
+### Fixed
+- Tab bar: the 15 panel tabs are now one non-wrapping, sideways-scrolling row with short one-word labels (full names kept as accessible names); the selected tab scrolls itself into view.
+- Header: pills compacted with no mid-pill wrapping on phone or desktop.
+- Contrast: secondary text on the green background uses new pale-sage tokens, so the "Mined…" line and zoom label read clearly.
+
+### Added
+- The centre plaza is now a real village square: warmer paving, a fountain on the paved tile nearest the centre, benches, corner planters with seasonal flowers, lanterns that pool light at dusk, and striped market stalls once a market stands nearby. Villagers drift there to sit, chat (better mood, square gossip), play and celebrate; non-fighters flee to the square during raids.
+- Harvest Moon warmth: warmer olive backdrop, stronger golden-hour wash, and the dressed, lived-in square.
+- Combat rework: a progress watchdog re-routes a raider that stops closing on the stores and breaks its nerve if it still can't advance; battering checks all eight neighbouring tiles; a surrounded raider fights back with visible slash strikes instead of standing frozen; fleeing raiders that stop progressing slip away cross-country; guards, knights, archers and heroes visibly run to intercept raiders while towers keep firing.
+
+Verified live in the probe: plaza close-up showed the fountain with animated basin, two benches, lantern posts, flower planters, and villagers gathered chatting; later frames showed a crowd playing around the fountain. Two raids were summoned and both fully resolved with no raider left stuck anywhere on the map and no console errors. Audit verdict pass: no console errors, no unreachable controls, zero mobile overflow; the saved village carried over untouched. One plaza bug was found and fixed during verification (the dressing was gated on a cumulative paving counter the finished square never reached; it now counts the plaza tiles actually standing).
+
+Caveats: market stalls are conditional on a market within 10 tiles of the square — this save's market is farther away, so its square dresses to the fountain tier; the stall code is in place for towns whose market sits by the square. The tab strip is a deliberate horizontal scroller (786px of tabs in a 364px panel), not an overflow defect. The Silkscreen webfont fails to load inside the audit sandbox (egress lockdown blocks fonts.googleapis.com) but loads normally for real users, with the monospace fallback rendering fine.
+
+## v0.25.0 — 2026-11-08: Shortages teach
+
+### Added
+- When any store hits zero, the shortage autopsy also records a durable lesson in the leaders' standing memory (never rotates out), counts it among their failures with a small wisdom gain, enters it in the town chronicle, and the autopsy gains a "What the town will do differently" line.
+- Standing food policy with real teeth: a Granary is raised to the front of the town plan until one stands; farms are queued earlier (~6 days of stores, and in autumn under ~10 days for a stockpile push); the leaders' food trigger acts at ~5 days of stores whatever their wisdom; hands are pulled to farming, fishing and foraging whenever stores fall below ~5 days — checked every morning, not just at elections. Wood and stone shortages teach their own labour lessons the same way.
+- Lessons show in the Town panel under "Standing lessons", feed the leaders' foresight text, and are read into every AI deliberation briefing.
+- Verified live on a sandbox copy of the saved village: on the Day 59 morning close the town recorded food, stone and gems lessons and the plan queue became farm → granary → market. Caveat: the one-time backfill that teaches from an already-recorded autopsy on load is in the source but was not live-observed (the sandbox copy's ledger was fresh); the user's durable save was untouched by the probe.
+
+## v0.24.0 — 2026-11-08: Village-claudia expansion + diagnostics
+
+Modeled on village-claudia v0.28. All eight directions approved by Albert, Nov 8, 2026. Verified live against the real saved village: the day-58 save loaded and migrated without loss and the sim advanced to day 59 with zero console errors.
+
+### Added
+- Living sea + expeditions: tides, fish stocks by water depth, storms and lightning, drifting debris; a ship that sails off-map to discover sites (treasure, ruins, wrecks) and bring back materials and research.
+- Real wildlife ecology: wolves, foxes, boar, deer; herds migrate with the seasons; predators can threaten the town.
+- Job market with real demand: ~35 trades with demand-driven goods and prices, plus side jobs.
+- Research limits + philosophy: scholar capacity, rising costs, missing inputs, knowledge that can be lost; council circles and a chosen philosophy steer the agenda.
+- Prosperity-driven people + hardship setting: births, pairing and newcomers follow prosperity; Gentle/Normal/Harsh at creation.
+- Concerns panel + talk to villagers: one panel surfacing health, mental health, work and unrest; a "have a chat" button to talk to any villager.
+- Regimes + succession: monarchy vs democracy with succession, on top of the elected mayor and council.
+- Work orders: "build a granary", "clear a field" — a queue the town executes.
+- In-app diagnostics/logs layer (Albert's direction, Nov 8): daily ledger of production, consumption and spoilage by source for each resource; shortage autopsy; event markers on Stats graphs; exportable log. Provided by the app from its loaded live state — never by reading the save file directly.
+
+## v0.23.0 — 2026-11-03: Verification scenario
+
+### Added
+- Verify panel: swaps in a disposable Imperial-age test village while the real Day 47 village is held untouched, with triggers for a raid in watchtower range, wall damage in exact 5 HP steps, one-click Industrial advance, a forced caravan blockage with manual release, and a jump to deepest night — each with before/during/after frames and a scenario log line.
+- Numeric per-segment wall HP readout in the Defense panel.
+- Night wash deliberately NOT deepened (left for a separate decision).
+
+## v0.22.0 — 2026-11-03: Government projects, treasury ledger, scenes
+
+### Added
+- Government projects: five treasury-funded works (Grand Canal, Festival Grounds, Trade Expedition, Observatory, Market Hall) with visible construction, uncertain outcomes (triumph/modest/flop, flops can leave ruins), proposed by the council by default with player overrule or direct proposal.
+- Treasury ledger in the Town panel, reconciled every morning to the real balance.
+- Scenes tab: notable moments staged with catchline, story, dialogue, real emotions, jump-to-scene camera, and procedural mood music.
+
+## v0.21.0 — 2026-11-01: Graphics refinements, keyboard, movement, camps
+
+### Added
+- Distinct Industrial/Modern/Future looks; sun-driven shadows, golden-hour wash, dawn mist, rain puddles, seasonal blossom and leaf-fall; living workplaces; readable villagers; styled bridges, reeds, waterfalls; defense effects; photo mode; cinematic camera; High/Med/Low quality presets; clipped "Fountains"/"Tenements" labels fixed.
+- Full keyboard controls (pan, zoom, pause, speed, panel jumps, god tools, Find a villager, repair, age advance, shortcut overlay).
+- Lumber Camp (from day one) and Mining Camp (gated by Deep Mining research).
+
+### Fixed
+- Root cause of stuck villagers/caravans: a route cache emptied by one jammed step was never recomputed; now recomputed with waypoint validation. Chat partners meet at a fixed rendezvous.
+- New-village crash from a statistics/defense call loop on empty history.
+
+## v0.20.0 — 2026-11-01: Building selection, defense, new ages
+
+### Added
+- Tap any building: kind, district, style, floors, age, founder, hit points and condition, "what damaged it last", shop stock/price/trend, fighting stats, repair action with cost and queue; visible cracks/scorch/ruin overlays.
+- Defense direction: Watchtower → Cannon → Gun → Rocket → Tesla → Laser weapon line; towers fire during raids; Defense panel (threat, rating, towers, walls & gates HP, garrison, repair queue, recent attacks); defense in Stats graphs.
+- New ages past Imperial: Industrial, Modern, Future, each with its own town-wide mechanic.
+
+## v0.19.0 — 2026-11-01: Bug fixes
+
+### Fixed
+- Stuck vehicles: tile detour routing plus a 20–25s watchdog.
+- Age-advancement flip-flop: requirements are now latched marks (once met, stays met); crafts never unlearned.
+- AI deliberation silently failing in mature towns (briefing over the server limit): limit raised, client trims.
+
+### Added
+- Header age button reuses the age control: pulsing "Enter the next age" chip, dismissible "Ready for a new age" popup, Ages-panel Auto-advance switch.
+- Craft mastery pacing deliberately NOT changed (Albert: crafts do get mastered, just slowly).
+
+## v0.18.0 — 2026-11-01: Live & God expansions (5 of 7 proposed)
+
+### Added
+- Inhabit a villager: walk, work, talk, eat, rest, join festivals; god tools: terraform, place anything, trigger blessings/disasters.
+- Visible economy: caravans physically travel roads, shops show real stock at prices moving with supply/demand, daily wages spent back, treasury allocation by percentage shares.
+- Deeper social lives: relationship web with per-tie reasons, weddings/funerals/namings as ceremonies, children inherit parents' traits, gossip sheet.
+- Culture & belief: festival designer, temple rituals, retold myths, town-hall gallery, traditions that strengthen/evolve.
+- Visible conflict: raiders watched approaching, walls they must batter, sieges, tribute, alliances, spies, neighbour towns standing/growing at map edges.
+
+## v0.17.0 — 2026-11-01: City expansion
+
+### Added
+- City & Stories panel: emergent city character, districts, amenity pressure scores with reasons, street grades.
+- Park, Fountain, Bathhouse, Theatre, Tenement (12 folk on a compact 3×3 lot); placement spreads across the valley once a second district is founded; streets wear dirt → paved → cobbled → tree-lined boulevards; Metropolis phase.
+- Mini-stories, one beat/day (egging, toilet-paper retaliation, pranks, kind deeds, romances, rescues), endings decided by laws and tempers; visible marks on houses; jump-to-story camera.
+
+## v0.16.0 — 2026-11-01: Performance fixes
+
+### Changed
+- Resource nodes indexed per kind once per tick; water tiles cached; building-by-id lookups via per-tick map; autosave every 20s with signature from meaningful state only; caps on log/chronicle/history; static building shells pre-rendered; far zoom draws silhouettes; Stats panel behind lazy import.
+- Known limitation (disclosed): the platform bundler inlines dynamic imports, so shipped JS stays a single ~1.1 MB asset; the lazy split is real in source but the initial download doesn't shrink.
+
+## v0.15.0 — 2026-11-01: Institutions fix, bug sweep
+
+### Changed
+- Council research prioritization is now need-aware and realistic: needs scored live from how folk fare (unwell/elders/cold → Hospital; unschooled children → School; thin faith/low spirits → Temple), driving the plan queue with reasons in the decision log.
+
+### Fixed
+- All cost labels render from the single COSTS table (Lighthouse 10 wood · 18 stone · 4 iron; Monument 1 gem); House button shows real shelter; disabled buttons name exact shortfalls; Recycling Yard label no longer clipped.
+
+## v0.14.0 — 2026-11-01: Ages, upgrades, graphics expansion
+
+### Added
+- On age advance, buildings upgrade to the new age's standard (health +40 per age, 9% slower decay per standard, better hospitals/schools/temples, real attack/defense from barracks/town hall/lighthouse, Classical barracks trains Spear Guard + Archers, only Imperial-standard trains Knights + Royal Guard); upgrades queued one building/day with progress in the Ages panel and a manual "upgrade the oldest now" button.
+- Graphics: one-time migration to varied heights/porches/gardens; roofs/shutters/awnings/flags per building from five-shade palettes; villager clothing by role/age/season; deeper night scene; ambient life (flags, pennants, smoke, swallows, grazing deer, pecking hens).
+
+## v0.13.0 — 2026-10-31: Ages, specialization, outside world
+
+### Added
+- Ages panel: Stone, Bronze, Iron, Classical, Imperial — each switches on a real system (Bronze: Laws + Granary; Iron: Guilds + bandit pressure; Classical: Warfare + long-distance trade; Imperial: Exchange, trade Leagues, Federation). Advancement earned against a live checklist and taken deliberately.
+- Specialization from Bronze: Mercantile / Scholarly / Martial / Pious — path crafts cheaper+faster, opposed path dearer+slower, trade/defense/mood multipliers, commitment deepens daily, switching costs 40c.
+- Outside world pushes back daily: all 5 neighbours grow/prosper/climb ages; richest badged Rival; wealth past Iron draws riders; raids scale with wealth.
+
+## v0.12.0 — 2026-10-31: Performance pass
+
+### Changed
+- Full state scan once per village; cached tile grid; pathfinding scratch buffers reused; rotating sapling scans; pre-rendered shadow sprite; cached draw order/haze/vignette; single-pass HUD snapshot; History/Stats computed only when open; cached minimap terrain; autosave skips serialization when nothing moved; paused village draws on demand.
+
+## v0.11.0 — 2026-10-31: Graphics overhaul
+
+### Changed
+- Layered vector shapes on a supersampled canvas; pixelation removed; district/era palettes; roof types, dormers, chimneys, porches, bays, picket fences; distinct civic forms (bell-tower hall with clock and columns, colonnaded temple, shopfront awnings/signs, tapered lighthouse, circular well); larger civic footprints and 1–3 storeys; four-step zoom (Valley / Town / Street / Close-up).
+
+## v0.10.0 — 2026-10-31: Sound, faces, history, institutions, explainability, beyond
+
+### Added
+- Synthesized Web Audio soundscape (wind, birds, rain, crickets, pentatonic festival tune) behind a Sound toggle.
+- Individualized SVG portraits in profiles and History; History panel (biographies, "who founded what", family trees, feuds, Remembered section for the dead).
+- Institutions: Hospital (Herbalism), School (Writing), Temple (Masonry); research pursuits Medicine, Schooling, Rites & Theology.
+- Self-ticking first-days guide and a "Why did this happen?" log in the Town panel.
+- Beyond panel: Stoneford, Willowmere, Thornfield; relation meters; gift/trade/invite; caravans follow warmest relations; immigrants with origin stories.
+
+## v0.9.0 — 2026-10-31: Unique characters, smarter villagers
+
+### Added
+- 14 one-of-a-kind callings, one holder each: Mayor, Hero, Troublemaker, Pyro, Priest, Doctor, Wanderer, Inventor, Romantic, Artist, Musician, Crafter, Knight, Archer — badge and glyph, own speech lines, work steered by calling, signature moments with real effects.
+- Skills (Hands, Field, Mind, Heart) growing with use; labour coordination (claimed nodes count as far); gathering weighs shortages vs walk with fallback; chat partners chosen by friendship and argument quality.
+
+## v0.8.0 — 2026-10-31: Statistics tab
+
+### Added
+- Sixth tab "Stats": honest snapshot recorded every morning (population/housing, all 8 resources, avg mood/energy/condition/safety, leader wisdom, treasury + coins, trades, design insight, research momentum, cumulative births/deaths/arrivals), stored with the save, capped at 240 days; range switch Last 30 / Last 90 / All; charts plus "town today" (life-stage pie, by role, buildings by kind, market prices).
+
+## v0.7.0 — 2026-10-31: Resource balance, graphics overhaul, new landscapes, villager list
+
+### Changed
+- Resources balanced as flows: daily eating in both modes; food above 3/villager spoils (faster the bigger the pile, halved by kiln pots); farmers/fishers/foragers/boats stand down when stores full; traders sell only surplus above building reserve; gems rarer; stone upkeep on two-storey buildings; saplings mature ~5 days.
+- Graphics atmosphere pass: day cycle with dawn/noon/dusk/night lighting and lanterns, rotating lighthouse beam, summer fireflies, per-day weather, cloud shadows, seasonal particles, shoreline foam, swaying canopies, per-house plaster tints and yard props.
+- Every new village generates a fresh landscape (hills, lakes, river side/meander placed anew; bridges and founding green guaranteed; iron seeded in new hills).
+- Selectable villager chip wall removed per Albert; replaced by a compact search-and-filter "Find a villager" section with real actions (orders, role changes).
+
+## v0.6.0 — 2026-10-31: Balance and resources
+
+### Added
+- 8 resources (wood, stone, food + iron, clay, herbs, gems, scrap), each with a job; iron veins in hills, clay pits by marsh, herb patches, scrap piles; gems from deep mining; Recycling Yard turns scrap back into wood/stone/iron/clay; discoveries as villagers work, logged in the chronicle.
+- Research-gated buildings: Deep Mining → Mine Shaft; Pottery → Kiln (clay→bricks, slower decay); Smelting → Smithy (iron→tools, 20% faster hand work); Recycling → Recycling Yard; Apothecary Craft → Apothecary (herbs→remedies). New roles Prospector/Herbalist/Recycler; market prices for all 8.
+
+## v0.5.0 — 2026-10-31: Mega-expansion
+
+### Added
+- World 96×64 (~80% bigger; second lake, northern lake, deep water, hills, marsh delta, two river bridges); Dock (must touch water) + boats that sail/fish/land catch; Fisher role; Boatbuilding/Navigation research.
+- Families (partnerships, children, life stages child/teen/adult/elder, natural deaths); desires, backstories, shifting opinions.
+- Seasonal festivals (Bloom Festival, Summer Games with champion + prize, Harvest Feast, Winter Lights); Great Projects (lighthouse, aqueduct, great hall, monument, harbour).
+- Crime (theft, vandalism, poaching, disputes; guards investigate, leaders choose resolution); disasters (blizzard, drought, flood, wildfire, illness) with lessons in leaders' memory + Town Chronicle.
+- Herbalism/Natural Philosophy research; toggles for Festivals & games, Disasters, Crime & the watch.
+
+## v0.4.0 — 2026-10-31: Advanced architecture, ideas rework
+
+### Added
+- Civic Stone era: two-storey houses, dormers, slate/tile roofs, porches, bays, fenced gardens, lanterns; cottage/townhouse/manor variants; Town Hall with bell tower + clock; Bakery; Tavern; civic plaza; Main Street/High Street; Town Master Plan (civic on plaza, shops fronting Main Street, homes in garden blocks, farms on fertile land, streets before buildings).
+- Leaders genuinely learn: decisions scored every few days vs food/housing/mood/condition/layout; remembered lessons; wisdom/experience rise; elections weigh track record; predictive behaviour.
+
+### Changed
+- Ideas reworked per Albert's critique: no longer a banked resource. Each idea is living (freshness + support), born in chats/work/debates; discuss to refresh, vote to use, save in writing (library/town hall hold more, fades slowly but still fades), or forgotten. Research is a pursuit whose momentum fades if stalled.
+
+## v0.3.0 — 2026-10-31: Governance, economy, AI deliberation
+
+### Added
+- Elected mayor + council (elections every 12 days or on demand); Government panel (focus, construction mode, labour by ability/need, market tax — all overridable).
+- Building aging and maintenance; architecture eras (Wattle & Timber → Grand Township); learning builders (craft XP, design insight, 8 organic concepts, improving site scoring, autonomous roads/retrofits).
+- Money economy (Barter → Market → Coinage → Commerce; treasury, wages, personal coins, taxes, scarcity prices).
+- Real AI deliberation: server action runs model inference over live village state; villagers debate in character, develop ideas, decisions applied — on demand via "Convene the village" or ~daily automatically.
+
+## v0.2.0 — 2026-10-31: Township expansion
+
+### Added
+- 72×48 scrollable valley (river/bridge, lake, shores, fertile soil, meadows, hills); detailed buildings; Workshop/Market/Well/Library; roles + personalities + social circles; chats/discussions generating research; council decisions; tech tree (Stone Tools → Engineering); seasons (3-day cycles); animals (deer, rabbits, chickens, birds; herders collect eggs); story arcs + random events; Village news banner.
+
+## v0.1.0 — 2026-10-31: First playable village
+
+### Added
+- 40×28 map, 4 named settlers, chop/mine/gather/haul/build loop, house/farm/road, takeover orders, pause/1x/2x/4x, cozy default, Survival + Persistence toggles.
