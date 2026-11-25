@@ -7,9 +7,9 @@ Reference model for this file: village-claudia's README roadmap (Done so far / T
 ## Current state (2026-11-25)
 
 - Saved town: Day 331+, ~150 folk, Imperial Age. The town climbed out of its resource hole and is growing again — recovery paths shipped in v0.30.0–v0.31.0 and proven by a headless soak on a copy of the save: following the coach's gather orders, 19 folk with empty stores recovered to 33 folk with food, stone and iron back in the stores over 25 days.
-- In progress: the repairs fix (v0.32.4) — ruined buildings auto-queued each morning, builders interleaving repair with construction.
+- Latest: buttons answer back (v0.32.5) — one shared answer line for work orders, research and philosophy picks, expedition launches and the Land & Craft orders, with duplicates refused in the sim itself; the repairs fix (v0.32.4) shipped just before it.
 
-## Done (v0.1.0–v0.32.3)
+## Done (v0.1.0–v0.32.5)
 
 - **Foundation** (v0.1.0–v0.3.0): first playable village; township expansion (scrollable valley, roles, personalities, tech tree, seasons, animals); governance, money economy, and real AI deliberation.
 - **Depth** (v0.4.0–v0.6.0): advanced architecture and living ideas; mega-expansion (96×64 world, boats, families, festivals, Great Projects, crime, disasters); balance and resources (8 resources, recycling, discoveries, research-gated buildings).
@@ -29,19 +29,20 @@ Reference model for this file: village-claudia's README roadmap (Done so far / T
 - **Fixes: chat, fullscreen, HUD, news** (v0.31.1–v0.31.4): persistent villager-chat dock with saved threads and suggestion capture; fullscreen with webkit + overlay fallback and an icon-only button; two-strip HUD with the map at 74dvh; expandable news strip with the full day-stamped log.
 - **Save slots & files** (v0.32.0): five server save slots (the pre-slots village is slot 1, preserved in place) plus file export/import, with a slots screen in Town → Village settings (load, back up current village, start new in an empty slot, export, delete, rename). Persistence off now pauses autosave instead of deleting the save.
 - **Resources, election, hangouts** (v0.32.1–v0.32.3): dedicated resources bar with all eight stores plus coins; election results announced with a chime and chronicle entry (monarchy handled); hangout spots with a one-tenth lingerer cap, visit cooldowns and at-home days.
+- **Repairs fixed** (v0.32.4): ruined and badly damaged buildings join the repair queue on their own each morning; builders interleave repairs with construction instead of mending only on quiet days; the repair bill is honestly drawn from the stores when the work finishes; in-game footer with the version, © 2026 Zaat and the repo link.
+- **Buttons answer back** (v0.32.5): one shared answer line where the tap happens — work orders (posted / already on the board / board full / impossible and why), the coach's button showing "On the board ✓", live gather-order state in the Build panel, and the same answer for research and philosophy picks, expedition launches and the Land & Craft orders; duplicate orders refused in the sim itself.
 
 Full detail per release: see [CHANGELOG.md](CHANGELOG.md).
 
 ## In progress
 
-- Repairs fix (v0.32.4) — in flight; entry lands in [CHANGELOG.md](CHANGELOG.md) Unreleased when the build does.
+- **The town reads its own hints** (self-correction, guarded) — approved Nov 25, queued next: the council acts on the coach's blocker itself, but only when the blocker has persisted or the town has stalled for a while — a persistence threshold plus a cooldown, so it cannot thrash between orders or loop.
 
 ## Next (backlog — not yet approved)
 
 - **Night wash**: deepen below the current moonlit-dusk cap. Open since Nov 3 — needs Albert's explicit yes.
 - **Performance at 200+ folk**: unmeasured; the city expansion was verified on a fresh town, not a mature dense one over many days.
 - **Richer analysis charts**: extend the Stats tab (claudia's roadmap lists richer analysis charts; ours has the six-chart Stats tab).
-- **Show the version number in the game**: the version lives in the changelog, not on screen — check whether it is displayed anywhere, and if not, show it (footer / Town panel). Open question from Nov 24.
 - **Live verification by Albert**: run the Verify panel himself (especially blockage/release); approve/veto a council government-project proposal; check the ledger sums; judge scene music with sound on.
 
 ## Declined (decided — kept here so they aren't re-proposed)

@@ -6,6 +6,19 @@ Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releas
 
 ## Unreleased
 
+## v0.32.5 — 2026-11-25: Buttons answer back
+
+Albert: "The chop wood and quarry stone buttons give no feedback so I don't know if they work. Perhaps other buttons are as such also." Diagnosis (checked against the code): the buttons worked — they post real standing work orders — but the only trace was a line in the village log, which nobody watches while tapping; the order itself was visible only in the Realm panel's board, and the stores don't move until the next morning's assignment. Worse, nothing stopped repeat taps from stacking duplicate identical orders (only the six-order board cap bounded them), so several taps could silently fill the board with copies of the same order — or fail silently once the board was full. The saved village is preserved untouched.
+
+### Fixed
+- One shared answer line for taps whose effect isn't otherwise visible where they happen: posting a work order now answers on the spot — posted, already on the board (with that order's live status), board full, or impossible and why — in the Build panel, the Realm panel, and under the coach's own button, with a soft chime on success. The line clears itself after a few seconds.
+- Duplicates are refused in the sim itself, not just discouraged in the UI: `addWorkOrder` matches an incoming order against the standing board (gather orders by good, build orders by building, the rest by kind) and returns the standing order as the answer instead of posting a second copy the town would work twice. A full board is now a spoken refusal that says how to make room, not a silent no-op.
+- Every work-order button shows its own state: while its order stands on the board the button reads "· on board ✓" (pressed), in the Build panel's gather row and the Realm panel alike. The coach's action button does the same — when the order it names is already posted it reads "On the board ✓" and disables, instead of inviting a tap that could only stack a duplicate.
+- The Build panel shows each live gather order's state where the order is posted — label, QUEUED/ACTIVE, progress, and the town's own note ("3 villagers sent out this morning; 2 mornings of gathering to go") — instead of that state living only in the Realm panel.
+
+### Changed
+- The same answer line now covers the other silent taps found in the same pass: picking a research pursuit in the Town panel (including tapping the pursuit already in force, and switching — the note says the banked momentum now feeds the new pursuit), choosing a steering philosophy in the Realm panel, launching an expedition (the tap that commits 20c and 8 food now says so, or says why the ship is held), and the Land & Craft orders — Order repairs, Lay a smart road, Lay planned streets, Pave the plaza, Retrofit oldest — each reporting what it actually did (tiles laid, buildings queued, stone spent) or why it could do nothing.
+
 ## v0.32.4 — 2026-11-24: Repairs fixed
 
 Albert: "Yes, fix the repairs." Diagnosis (checked against the code, correcting an earlier claim): wood was never the blocker — repair work never checked the stores at all, raising condition regardless and deducting a token 1 wood at completion only if stock happened to exist, so a repair at Wood 0 finished for free while the building card quoted a higher bill. The real starvation was assignment: a builder only picked up repairs when nothing at all was being built, the repair queue was only filled by explicit player orders, and the morning queue pass would drag any villager off any task. In a constantly-building town, damaged and ruined buildings simply waited forever. The saved village is preserved untouched.
