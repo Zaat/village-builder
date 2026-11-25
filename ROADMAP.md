@@ -7,9 +7,9 @@ Reference model for this file: village-claudia's README roadmap (Done so far / T
 ## Current state (2026-11-25)
 
 - Saved town: Day 331+, ~150 folk, Imperial Age. The town climbed out of its resource hole and is growing again — recovery paths shipped in v0.30.0–v0.31.0 and proven by a headless soak on a copy of the save: following the coach's gather orders, 19 folk with empty stores recovered to 33 folk with food, stone and iron back in the stores over 25 days.
-- Latest: buttons answer back (v0.32.5) — one shared answer line for work orders, research and philosophy picks, expedition launches and the Land & Craft orders, with duplicates refused in the sim itself; the repairs fix (v0.32.4) shipped just before it.
+- Latest: the town reads its own hints (v0.33.0) — guarded self-correction: the town watches the coach's blocker and acts on it itself only when it has persisted 4+ days unimproved, at least 6 days since its last self-correction, and the player hasn't dismissed that hint; the stuck-wagon fix (v0.32.6) and buttons answer back (v0.32.5) shipped just before it.
 
-## Done (v0.1.0–v0.32.5)
+## Done (v0.1.0–v0.33.0)
 
 - **Foundation** (v0.1.0–v0.3.0): first playable village; township expansion (scrollable valley, roles, personalities, tech tree, seasons, animals); governance, money economy, and real AI deliberation.
 - **Depth** (v0.4.0–v0.6.0): advanced architecture and living ideas; mega-expansion (96×64 world, boats, families, festivals, Great Projects, crime, disasters); balance and resources (8 resources, recycling, discoveries, research-gated buildings).
@@ -31,12 +31,14 @@ Reference model for this file: village-claudia's README roadmap (Done so far / T
 - **Resources, election, hangouts** (v0.32.1–v0.32.3): dedicated resources bar with all eight stores plus coins; election results announced with a chime and chronicle entry (monarchy handled); hangout spots with a one-tenth lingerer cap, visit cooldowns and at-home days.
 - **Repairs fixed** (v0.32.4): ruined and badly damaged buildings join the repair queue on their own each morning; builders interleave repairs with construction instead of mending only on quiet days; the repair bill is honestly drawn from the stores when the work finishes; in-game footer with the version, © 2026 Zaat and the repo link.
 - **Buttons answer back** (v0.32.5): one shared answer line where the tap happens — work orders (posted / already on the board / board full / impossible and why), the coach's button showing "On the board ✓", live gather-order state in the Build panel, and the same answer for research and philosophy picks, expedition launches and the Land & Craft orders; duplicate orders refused in the sim itself.
+- **The stuck wagon** (v0.32.6): caravans carry the raiders' progress watchdog (re-route at ~6 s without closing, leg skipped at ~12 s), tap-to-inspect on a cart, and a manual "lead the carts around" on the caravan's card and in the Town panel.
+- **The town reads its own hints** (v0.33.0): guarded self-correction — a daily watch on the coach's blocker (persistence ≥ 4 days, its measure unimproved, ≥ 6-day cooldown, player dismissals respected, acting restarts the watch) with only honest levers (the coach's own work order, a council-style research pursuit, the town plan's next building, gathering what a stalled build order waits on); every action logged, chronicled, explained and kept in a Town-panel ledger, with an off switch in Village settings.
 
 Full detail per release: see [CHANGELOG.md](CHANGELOG.md).
 
 ## In progress
 
-- **The town reads its own hints** (self-correction, guarded) — approved Nov 25, queued next: the council acts on the coach's blocker itself, but only when the blocker has persisted or the town has stalled for a while — a persistence threshold plus a cooldown, so it cannot thrash between orders or loop.
+- **Deep balance pass** — approved Nov 25, queued next: why the age checklist stalls on crafts while every other mark is met easily (Albert's town sat at 5/7 starter marks after 112 days), how craft mastery actually accrues, and a whole-game fairness look (resources, population, raids, progression) — balanced and fairer, not smooth or constant.
 
 ## Next (backlog — not yet approved)
 
