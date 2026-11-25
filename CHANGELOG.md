@@ -6,6 +6,19 @@ Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releas
 
 ## Unreleased
 
+## v0.32.6 — 2026-11-25: The stuck wagon
+
+Albert: "There is a wagon titled Shorefield or something stuck to the right of the town center. What's up with that?" Diagnosis (checked against the code): a real trade caravan (Stoneford or Thornfield — both come in from the east; there is no Shorefield), and its unstick watchdog measured only lack of *movement*: a cart frozen solid freed itself in ~20 s, but one creeping or jittering against buildings — sliding along a wall, oscillating in a pocket — moved a little every frame, reset the watchdog forever, and never got closer to the market. Raiders already had a progress watchdog for exactly this failure; caravans never got one. Its trade was never lost (it settles only on arrival), but the wagon held one of the two road slots indefinitely. The saved village is preserved untouched.
+
+### Fixed
+- Caravans now carry the raiders' progress watchdog: the best distance yet achieved to the current leg's end is the yardstick. ~6 s without closing, the cached route is thrown away and the cart re-routes fresh; another ~6 s and the leg is skipped — the crew leads the carts around by hand, with a line in the village log saying so. The old movement watchdog still stands for carts frozen solid. Both travel directions (arriving and leaving) share one travel step now, so the two watchdogs guard every leg.
+- Verified headlessly against the failure signature itself: a cart pinned to a jitter pattern (moving every frame, never progressing) is re-routed at ~6 s and freed at ~12 s; a frozen cart is freed too; an unobstructed cart still arrives and trades as before.
+
+### Added
+- Tap a caravan cart on the map to inspect it: its card names the neighbour, the cargo, where it is bound, which leg of the road it is on, and where it stands — and if it is held up, the card says so plainly, with how long it has made no progress and what the watchdogs will do about it. The selected cart is outlined on the map like a selected building.
+- "Lead the carts around by hand": the manual form of the watchdog's recovery, on the caravan's card (that cart) and in the Town panel's economy section (every travelling cart) — frees a balked wagon on the spot and answers in words with what it did.
+- The verification panel's caravan readout now also shows the leg, the no-progress clock and the escalation count, so a held cart can be watched being freed.
+
 ## v0.32.5 — 2026-11-25: Buttons answer back
 
 Albert: "The chop wood and quarry stone buttons give no feedback so I don't know if they work. Perhaps other buttons are as such also." Diagnosis (checked against the code): the buttons worked — they post real standing work orders — but the only trace was a line in the village log, which nobody watches while tapping; the order itself was visible only in the Realm panel's board, and the stores don't move until the next morning's assignment. Worse, nothing stopped repeat taps from stacking duplicate identical orders (only the six-order board cap bounded them), so several taps could silently fill the board with copies of the same order — or fail silently once the board was full. The saved village is preserved untouched.
