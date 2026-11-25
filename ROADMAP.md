@@ -33,12 +33,13 @@ Reference model for this file: village-claudia's README roadmap (Done so far / T
 - **Buttons answer back** (v0.32.5): one shared answer line where the tap happens — work orders (posted / already on the board / board full / impossible and why), the coach's button showing "On the board ✓", live gather-order state in the Build panel, and the same answer for research and philosophy picks, expedition launches and the Land & Craft orders; duplicate orders refused in the sim itself.
 - **The stuck wagon** (v0.32.6): caravans carry the raiders' progress watchdog (re-route at ~6 s without closing, leg skipped at ~12 s), tap-to-inspect on a cart, and a manual "lead the carts around" on the caravan's card and in the Town panel.
 - **The town reads its own hints** (v0.33.0): guarded self-correction — a daily watch on the coach's blocker (persistence ≥ 4 days, its measure unimproved, ≥ 6-day cooldown, player dismissals respected, acting restarts the watch) with only honest levers (the coach's own work order, a council-style research pursuit, the town plan's next building, gathering what a stalled build order waits on); every action logged, chronicled, explained and kept in a Town-panel ledger, with an off switch in Village settings.
+- **Research, rebalanced for steady progress** (v0.34.0): crafts still count toward the ages (Albert's call), but the hit-and-miss is gone — the momentum bank always stretches to fit the pursuit in hand (Slot 2's pursuit cost 187 against a bank capped at 78: it could never complete), the price rise caps at double, knowledge loss costs a tenth of the bank (max 8) instead of half, the council takes the craft nearest the town's grasp after institution triage, a pursuit is guaranteed every morning instead of waiting on the council's agenda, scholars scale ~1 per 15 folk and can study by the storage shelves before a library exists, and the lived learning pace + an ETA are shown in the Town/Realm/Ages panels. First Days guide: "Raise an institution" replaced by "Master three crafts".
 
 Full detail per release: see [CHANGELOG.md](CHANGELOG.md).
 
 ## In progress
 
-- **Deep balance pass** — approved Nov 25, queued next: why the age checklist stalls on crafts while every other mark is met easily (Albert's town sat at 5/7 starter marks after 112 days), how craft mastery actually accrues, and a whole-game fairness look (resources, population, raids, progression) — balanced and fairer, not smooth or constant.
+- **Deep balance pass — the rest of the game** — approved Nov 25: the research half shipped as v0.34.0 (below). Still to look at with the same fairness lens: resources, population and raids — balanced and fairer, not smooth or constant.
 
 ## Next (backlog — not yet approved)
 
