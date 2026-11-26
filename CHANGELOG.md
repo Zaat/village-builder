@@ -6,6 +6,19 @@ Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releas
 
 ## Unreleased
 
+## v0.38.0 — 2026-11-26: Cleaner, more futuristic
+
+Albert: "See if you can streamline the UI so it looks cleaner and more futuristic in the graphical sense. Like cleaner fonts and layout. Less business more elegance. Easier colours on the eyes. That kind of thing." A look-and-feel pass only — no controls, values or behaviour changed. The saved village is preserved untouched.
+
+### Changed
+- Type: the pixel typeface is gone from the interface. All UI text now sets in Outfit, a clean geometric sans (self-hosted, like the old font), headings set in Fraunces, a soft warm serif, and the map's own labels use the same sans.
+- Palette: calmer and easier on the eyes — deep pine-slate surrounds, porcelain panels instead of cream parchment, and a muted deep-teal accent replacing the rust red, in both light and dark modes.
+- Chrome: every heavy double-weight border became a single hairline, corners softened (radius 10→14px), panels and HUD chips float on soft layered shadows, buttons ease their colour changes, and the map frame's brown border is now a slim deep-pine edge.
+
+### Verified
+- Audit verdict: pass, no fix-before-attesting items, no console errors, no broken assets. The audit read the desktop and mobile captures: Outfit sentence-case text throughout the HUD, resource cells, speed/tools rows and panels; Fraunces on the "Build" panel heading; hairline borders and porcelain surfaces on the deep-pine background; teal accent on the active speed button, coach action and panel tab. The content critique independently confirmed the before/after difference and that no content or control changed.
+- Two pre-existing behaviours remain, noted by the audit: the day/age and speed HUD strips scroll sideways by design at phone width (unchanged from before this edit), and resource labels truncate ("Fo…", "Scr…") in the compact phone grid, also pre-existing. Dark mode was reworked through the same token pairs as the verified light mode but could not be screenshot-verified — the probe session cannot emulate prefers-color-scheme.
+
 ## v0.37.0 — 2026-11-25: Ages come from research, paid for in goods and coin
 
 Albert, after the diagnosis of his Slot 2 town jumping Imperial → Industrial in two or three days on peaks banked when it was fifty folk: "ages should come primarily from research... Of course other resources and money it should cost as well. Just model it as like age of empires or rise of nations does. Not completely but a similar model that is optimized for this sim specifically." Built exactly that way — the old peak-marks gate is gone, and an age is now something the town earns and pays for, not a threshold it trips over. The saved villages are preserved untouched: existing saves load unchanged, Slot 2 stays Industrial (no demotion), and a commissioned study survives a save round-trip.
