@@ -6,6 +6,27 @@ Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releas
 
 ## Unreleased
 
+## v0.39.0 — 2026-11-26: The road to Space, measured — and three traps that blocked it
+
+Albert: "Can you check if this system for ages makes it possible to reach the final age and how long it would usually take? Would my save be able to do it? We want it to be possible and something that most people would be able to achieve." Five seeded fresh towns were run headlessly through the real simulation, with a re-runnable harness, and the findings are now shown in the app. The saved villages are preserved untouched.
+
+### Added
+- The road to the Space Age, measured not guessed: Diagnostics gains a "The road to the Space Age — measured, not guessed" section (and the diagnostics export carries it) — the ladder table with per-step measured days where a town actually reached the step, and honest "—" where none did, plus what blocked each town.
+- A re-runnable climb harness (tools/age-climb.ts): seeded fresh towns, per-morning blocker attribution through the game's own age-progress checklist, step sizes at the game's own fast-forward cap.
+
+### Fixed
+- Traders no longer sell the town out of its next age. Traders sold goods down to a small working floor below every age price — wood to ~10–14 against a 40-wood first step, gems singly against 5–10-gem steps — so a town could research everything and still never afford to commission. Trader reserves now cover the next Age Study's full claim; measured towns bank thousands of wood and iron and keep their gems. The reserve rule applies to the player's own towns too.
+- The post-age restyle and upgrade queues no longer spend the stockpile daily — they now respect the same claim floor, so the town stops eating the savings it needs for the next study.
+- Seat buildings no longer wait on circumstance: the next age's seats now join the town plan as decided undertakings. Before, the barracks waited for bandit pressure to reach 35+, so a peaceful town could sit ready in every other way and never raise its seat.
+- A soak-fidelity bug: walkers lost the tail of any step ending on a waypoint, which made coarse headless runs starve towns unfairly. Fixed.
+
+### Verified
+- Headless, through the real simulation: five seeded runs (seeds 1–5) at the game's fast-forward step sizes, with A/B step-size checks showing coarse steps starved towns before the movement fix and towns thriving after it. Research is never the wait — every town mastered all 31 crafts by about day 50. Post-fix, one town banked 2,043 wood, 1,745 iron and 19 gems by day 150. Typecheck clean.
+- One error caught and reverted during the build: the Classical step's seat was briefly changed on a misread of the seat table, then restored byte-for-byte — seats were already the current age's signature building in every step.
+
+### Known limit — stated plainly
+- The full measured run to Space was NOT completed: no council-run town passed the Iron Age in these runs, so every upper-ladder day in the report is "—" and no honest measured time exists for the upper ladder yet. The council's one-building-per-meeting cadence is named as the deepest remaining constraint. The re-run — longer, with these fixes in place — is dispatched as the next build.
+
 ## v0.38.0 — 2026-11-26: Cleaner, more futuristic
 
 Albert: "See if you can streamline the UI so it looks cleaner and more futuristic in the graphical sense. Like cleaner fonts and layout. Less business more elegance. Easier colours on the eyes. That kind of thing." A look-and-feel pass only — no controls, values or behaviour changed. The saved village is preserved untouched.
