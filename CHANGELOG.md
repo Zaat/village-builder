@@ -6,6 +6,34 @@ Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releas
 
 ## Unreleased
 
+## v0.48.0 — 2026-12-09: World choice — survey the valley before you found it
+
+Step 7 of the adoption lot (was v0.49.0 before the Dec 7 compression). Choosable world was declined on Nov 1 and reconsidered and approved on Nov 29 with the Claude project as a working example. The saved villages are preserved exactly: the choice applies to new foundings only, existing saves keep their valleys as saved, and no age, path, law or craft changes — the one new field (the world a village was founded in) is optional and older saves carry none.
+
+### The pre-start preview
+
+- **Before committing to a new village, the valley is surveyed.** The Town panel's founding section shows the candidate valley on a chart — terrain, forest, iron, the founding green ringed at its heart — with its measured traits: dry land, water, forest, hills, iron veins, berry bushes, clay pits, herb patches and crossings, read off the generated world itself, never off the label. A reroll surveys another valley of the chosen kind and size.
+- **The previewed valley is the founded valley.** The candidate is a real generated world; founding (replacing the active slot, starting in an empty slot, or refounding after a fall) adopts that very world, and a fresh candidate is surveyed for the founding after. What was previewed is what is founded.
+
+### A choosable world
+
+- **Map types:** river valley (a river down one side with two bridges, two lakes, hills and marsh — the valley villages have always been founded in), lakeland (still lakes scattered through the country with marshy shores, no river), and island (one landmass in open water, a lake and a stream inland, hills for iron, shores on every side).
+- **Sizes:** compact (72×48), classic (84×56) and grand (the full 96×64 chart). The chart itself stays 96×64 for every village, so every save ever made keeps its valley exactly; a compact or classic founding holds less land inside that chart, with open water beyond its shores. The preview shows the dry land each size actually holds, so the choice is made on measured ground.
+- **The choice is recorded** on the world it founded and named in the founding section ("This village stands in a grand river valley"); saves from before world choice read as the river valley they are, and nothing is written back into them. Valley hints describe the land as it lies for each type. Newcomers and raiders land on the shore where a chosen world's coast falls short of the chart's edge, instead of never arriving.
+
+### Generation guarantees
+
+Every chosen world is generated under guarantees, then checked against them: no biome is a dead end (bridges or causeways exist where water must be crossed, so the dry country is one connected land and every resource node can be walked to), the founding green is clear and usable, iron is seeded to a floor, and forest, berry bushes, stone, clay and herbs all stand in the land — with trade, recycling and renewal as the way back when a vein or a wood runs out. The guarantee pass runs once at generation, never on a loaded save. One quiet repair rides along: clay, which the old valley sometimes seeded barely at all (0–3 pits in sampled foundings), now has a floor in every chosen world.
+
+### The settler scorer (Little Village fold)
+
+The preview shows the evaluation, not just the traits: an explicit settler score for the founding site — centrality (how near the green sits to the heart of the dry country), dry expansion room (buildable tiles within the first ring), walking access to food, wood and stone (the surveyor's walk from the green, in paces), and the resource nodes the founding footprint would displace — with a verdict in plain words. It judges the real generated state, so a reroll that moves the hills moves the score.
+
+### Verification
+
+`tools/world-choice-check.ts` (new): every map type at every size, 16 seeds each (144 valleys) — guarantees hold for all, preview traits match an independent recount, the scorer evaluates real state (and counts displaced nodes / out-of-reach food on a doctored valley), sizes hold more dry land as they grow, lakeland averages 4.4 inland lakes (grand), island is 35% water against the river valley's 4% (grand), a reroll produces a different valley, the same seed reproduces the previewed valley, chosen worlds round-trip through the save format, a legacy save is preserved exactly (age, path, laws, techs; no choice invented), and each of the nine combinations runs twelve days headlessly. The scoped golden test still matches its v0.47.0 baseline hash for hash — the legacy founding is unchanged, dice for dice — so no rebaseline was needed. `tools/v047-check.ts` passes whole; typecheck clean (client and server).
+
+
 ## v0.47.0 — 2026-12-09: Maintainability, provability, and player control
 
 The merged release (was v0.47.0 + v0.48.0, compressed Dec 7), with the Space Age renovation and plan-queue fix Albert split into it on Dec 9 ("Yes, split it that way") — the Space look (futuristic style tier, Space-age buildings, flying shuttles) rides v0.49.0, not this one. The saved villages are preserved exactly: no age, path, law, craft or store changes; every new field lazily defaults.
