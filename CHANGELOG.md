@@ -6,6 +6,19 @@ Reference model for this file: village-claudia's `CHANGELOG.md` and `docs/releas
 
 ## Unreleased
 
+## v0.49.1 — 2026-12-09: Top-bar fix (Albert's live report)
+
+From Albert's screenshots on the Muse app (phone, Slot 1 Day 1047) and desktop (Day 1053): the top-bar cards were mostly empty space, the speed card a bare slider with no scale or marks, and the row overflowed with a card half-cut at the right edge. On desktop the labels showed but stopped at 4× (1×, 2×, 4× only) while the slider ran to 32× — the scale itself was incomplete, not just clipped.
+
+- **The cards stop squeezing.** Top-bar cards now carry real pixel bases and wrap instead of squeezing below their contents, so nothing clips and the tall, mostly-empty cards are gone.
+- **The speed control shows the whole scale.** One-tap chips — 1×, 2×, 4×, 8×, 16×, 32× — beside the fine slider, in both the top bar and the full-map bar.
+- **"Focus map" is renamed "Full map"**, with a "✕ Show panels" exit — the name now says what it does, and the way back is visible.
+- **Max speed was not lost.** The cap is 32× and it was never higher: v0.29.0 introduced the ¼×–32× slider, replacing the old 4× top gear; 32× has been the maximum ever since. The old "Max" chip was simply being clipped off the card, which is why it looked gone. One honest limit, recorded here: the loop caps real frame time at 0.1s, so on a device dropping below ~10fps the effective rate falls under the nominal 32× rather than spiralling.
+
+### Verification
+
+Audit pass, no clipped or unreachable controls, no console errors, mobile overflow 0. Probe-driven on phone: tapped 16× (readout and active chip updated, all chips visible), entered Full map, tapped Maximum speed — 32× readout and chip active and fully inside its card. An earlier probe caught the 32× chip still clipping in the full-map bar; fixed by giving that bar a definite width, then re-verified. Desktop capture shows one compact row with all six presets visible. Max-speed history checked against source (SPEED_MAX=32 unchanged) and the project changelog (v0.29.0). The saved villages are preserved exactly.
+
 ## v0.49.0 — 2026-12-09: More techs, both stages, plus the Space look
 
 Step 8 of the adoption lot (merged Dec 7: was v0.50.0 + v0.51.0), with the Space look split into it by Albert on Dec 9 ("Yes, split it that way"). The saved villages are preserved exactly: no age, path, law, craft or store changes; the new state (deposits, techniques, power, teaching log, launch log) is one optional block created lazily only when something in it first matters, and every craft a saved town has mastered stays mastered — only the twelve new rows carry age gates and prerequisites.
