@@ -4,6 +4,8 @@
 
 Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, and elect leaders who learn from their mistakes. Sometimes you take over: order a granary, settle a feud, fund a canal, or launch a rocket. The town remembers what it learns — and it keeps going whether you're watching or not.
 
+**Play it in your browser:** the public game is the single self-contained file [`index.html`](index.html) at the root of this repo (served by GitHub Pages) — the whole village runs in your browser, your five save slots live in your browser's storage on your device, and a village can be exported to a file and imported back anywhere. No account, no server. (The full game additionally runs live AI deliberation and villager chat; in the public copy the village's own council decides and villagers answer in their own words.)
+
 ![Summer in the valley — the square, the fountain, children playing](docs/screenshots/hero-summer-valley.jpg)
 
 *Summer, Day 66 — the town at 98 folk, Classical Age. The square, the fountain, children playing "Goal!" and "My turn!".*
