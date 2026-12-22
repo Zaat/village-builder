@@ -19,7 +19,7 @@ How Village Sim is built, verified, and released. The game source lives in the a
 
 ## Release checklist
 
-1. Build verified: headless checks, golden test (rebaselined deliberately only when behaviour genuinely changes), typecheck clean, soak on a copy of a real save where the change touches the simulation.
+1. Build verified: `bun tools/test.ts` (the standard gate — every check suite, golden test rebaselined deliberately only when behaviour genuinely changes, bot player, typecheck; `--all` adds the pace-lab calibration and age climb), scripted captures (`bun tools/captures.ts`, phone + desktop) reviewed, soak on a copy of a real save where the change touches the simulation. Mature-town checks branch from the save-point fixtures (`tools/fixtures/`, regenerated deliberately when sim behaviour moves) instead of simulating the climb; see `tools/README.md` in the source tree.
 2. Saved villages preserved exactly — no reset, no forced state, visible history intact.
 3. Public static copy refreshed (`index.html`) and attached to the GitHub Release as the downloadable package (`village-sim-vX.Y.Z.html`, runs locally from disk).
 4. CHANGELOG entry dated; ROADMAP synced (current state, Done, Next).
