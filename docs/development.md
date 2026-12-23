@@ -33,4 +33,4 @@ How Village Sim is built, verified, and released. The game source lives in the a
 - No town is ever hard-blocked by a scarce resource; resources must not yo-yo between overgrowth and zero.
 - Visible history: a building keeps the look of the age it was built in until renovated.
 - Diagnostics live inside the app; verification does not depend on reading save files from outside.
-- Bigger batched releases are preferred — verification dominates build time — except changes needing clean attribution (economy balance), which ship separately.
+- Bigger batched releases are preferred — verification dominates build time — except changes needing clean attribution (economy balance), which ship separately. Standing rule: put as much as makes sense into the current or next release, including folding into a running build when it does not force retesting or muddy attribution.
