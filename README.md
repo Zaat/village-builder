@@ -8,7 +8,7 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![The town standing up in 3D — Winter Lights festival in the streets](docs/screenshots/hero-3d-town.jpg)
 
-*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, Winter Lights bunting over the festival crowd. A scripted capture of the synthetic fixture town (v0.72.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back.*
+*Winter, Day 71 — the 3D view at Town zoom: 509 folk, Industrial Age, snow on the roofs and packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.73.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it; Settings can invert the drag directions.*
 
 ---
 
