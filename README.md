@@ -16,6 +16,8 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 Village Sim starts with four named settlers in a fresh valley — every new village generates a new landscape — and grows, if you let it, into a town, a city, and eventually a civilization that reaches for orbit. It is cozy by default, in the spirit of Harvest Moon: warm light, festivals, a dressed village square. Underneath the coziness is a real simulation: eight resources that flow and spoil, a money economy that grows from barter to coinage to commerce, leaders who are scored on their decisions and remember their failures, and neighbours who grow, trade, and push back.
 
+**Two ways to look at it.** The flat map is home, but the ☰ menu's **3D view** stands the same town up as a lit valley you can orbit — terrain, water, shadows, lit windows at night, folk going about their day in three dimensions. Same simulation, same saves, same tap-to-look and tap-to-send; the 2D map is always one tap back.
+
 You are not a mayor giving orders all day. You are the town's guardian and occasional god: you can inhabit a villager and live their day, terraform the valley, bless a harvest, or trigger a disaster — but most days the town runs itself, and the fun is watching what it decides to do next.
 
 ## Screenshots
