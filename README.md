@@ -8,7 +8,19 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![The town standing up in 3D — Winter Lights festival in the streets](docs/screenshots/hero-3d-town.jpg)
 
-*Winter, Day 71 — the 3D view at Town zoom: 509 folk, Industrial Age, snow on the roofs and packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.73.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it; Settings can invert the drag directions.*
+*Winter, Day 71 — the 3D view at Town zoom: 509 folk, Industrial Age, deep warm walls standing against the snow, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.74.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
+
+![Festival day in the 3D view — bunting and lanterns over the plaza](docs/screenshots/hero-3d-festival.jpg)
+
+*Festival afternoon, same fixture town: bunting over the plaza, the crowd gathered under it.*
+
+![The whole valley at Valley zoom — floating island, cloud sea, neighbour banners at the rim](docs/screenshots/hero-3d-valley.jpg)
+
+*Valley zoom: the town on its floating island — rock keel, cloud sea, drifting islets, neighbour camps flying their banners at the rim.*
+
+![Space Age at night — lit windows, sky dome and moon](docs/screenshots/hero-3d-space-night.jpg)
+
+*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.74.0 benchmark set), not staged scenes.*
 
 ---
 
@@ -18,7 +30,7 @@ Village Sim starts with four named settlers in a fresh valley — every new vill
 
 **Two ways to look at it.** A brand-new player on a capable device meets the town standing up in the **3D view** (the ☰ menu switches either way, and returning players keep the view they chose); it stands the same town up as a floating island you can orbit — a rock keel under the valley, waterfalls pouring off the rim into a cloud sea, little islets drifting in the distance, lush country hugging the river and dry country away from it, cliff strata on the steep faces, terrain that thins gracefully as you pull back to the whole valley, water that catches the sky, deer bounding and boats trailing wakes, festival bunting over the plaza, rain streaking and snow drifting through the streets, windows glowing at night, folk swinging their arms as they walk to work, their social circles readable by the coloured bands on their hats, hot feuds drawn as ember threads between the folk they join, neighbour camps at the rim flying banners by how they stand with you — green for friends, gold for league-mates, red for the rival behind its palisade — and a compass that always brings you back to north. The Turn buttons under the map are labelled in plain words, and the first-days guide walks a new player through meeting folk, seeing the town in 3D, saves and neighbours, then finishes properly. Photo mode frames the shot and can hold dawn, noon, dusk or night light for the picture; the town's own ambience — water, crowd, thunder, a temple bell — is synthesized live, no audio files. Same simulation, same saves, same tap-to-look and tap-to-send; the 2D map is always one tap back.
 
-You are not a mayor giving orders all day. You are the town's guardian and occasional god: you can inhabit a villager and live their day, terraform the valley, bless a harvest, or trigger a disaster — but most days the town runs itself, and the fun is watching what it decides to do next.
+You are not a mayor giving orders all day. You are the town's guardian and occasional god: you can inhabit a villager and live their day, terraform the valley, bless a harvest, or trigger a disaster — but most days the town runs itself, and the fun is watching what it decides to do next. Powers that answer each other in order land as combos — rain then harvest is Providence — and the combo book in the God panel names only the patterns you have actually discovered; the rest wait as riddles. Rule kindly and the plaza hangs flower garlands; rule by terror and dark banners and watch fires stand there instead. Where wrath killed, a memorial keeps the names, and each year on the day the town gathers at the stone with flowers.
 
 ## Screenshots
 
