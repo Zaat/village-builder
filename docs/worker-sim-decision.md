@@ -146,3 +146,44 @@ worker owns the town":
   frame: stepping stops competing with the draw. The dial names
   the delivered rate on the player's own device either way, and
   widening engagement waits for that evidence.
+
+## Update (v0.81.0): the edges, hardened
+
+The first ship left engage/drain edge cases open; v0.81.0 closes
+them without widening engagement (`tools/v081-measure.ts`,
+`tools/v081-check.ts`):
+
+- **Hysteresis.** Fast-forward must be wanted for 600ms before a
+  worker spawns (a slider sweep through 8× spawns nothing), and
+  a dip below 8× is tolerated for 1.5s before draining (the
+  worker keeps stepping at the asked speed through the dip).
+  Pause, 2D, toggle-off and verification remain hard stops that
+  drain at once. Simulated sweep + dip: 2 spawns/2 drains under
+  the old rule, 1/1 under hysteresis. Real engage/drain cycles
+  on the 450-folk fixture cost ~60–120ms to engage and ~40ms to
+  drain on the build VM — exactly the tax a slider nudge should
+  not pay.
+- **Spawn race.** The source fetch is async; the facts are now
+  re-checked after it (still wanted, same town object, bridge
+  still off) before anything spawns.
+- **Delivered-rate honesty.** Samples reset per engagement and
+  the rate counts silence: a stalled worker's dial falls
+  (8.0× → 4.0× after 1s of silence, 1.6× after 4s on the
+  measured sample stream) instead of repeating its last reply.
+  Starting, draining and paused read as not advancing.
+- **Fallback evidence.** Failures are named where the player is
+  looking, not only under the toggle; a drain timeout says the
+  unsynced fast-forward replays; lifetime counters
+  (engagements, failures, drains, timeouts) ride the perf
+  readout. Two consecutive failures latch the worker off until
+  the player cycles the toggle.
+- **Idempotence and guards.** Drain is idempotent, attach/start
+  refuse to overwrite a live engagement, late/duplicate/
+  malformed messages are ignored or counted, orders that cannot
+  cross are counted, the worker validates its half of the step
+  contract, and hiding the tab drains then saves the adopted
+  town rather than the stalest mirror.
+
+What remains is unchanged: real-device evidence — delivered
+rate and frame feel with the worker engaged on Albert's phone —
+before engagement widens beyond 8×+ in 3D.
