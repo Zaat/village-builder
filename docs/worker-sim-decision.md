@@ -82,3 +82,21 @@ are cheap, worlds are not.
 
 Until then: the shipped loop keeps the frame, the dial names the
 delivered rate honestly, and the frame boundary stays ready.
+
+## Update — v0.79.0: the bus exists
+
+The first condition above is met. Every shell order now travels
+one command bus as plain data `{ kind, args, epoch }` — 112 order
+kinds beside the five control commands, args as ids and values
+(never villager/building objects), validated against the town's
+epoch, answered with the handler's own return. The shell imports
+no mutator and writes nothing into the world by hand; measured
+overhead is ~1µs per order and ~60–90 bytes on the wire
+(`tools/v079-measure.ts`). Reads, the tick, and lifecycle
+(found/load/undo) stay off the bus by design.
+
+What remains is exactly items 2 and 3: the mirror tax and the
+duplicated-sim bundle. The worker is now a transport change, not
+a rewrite — shipped when a device shows step dominating at play
+speeds, or when the mirror question gets a measured answer worth
+its complexity.
