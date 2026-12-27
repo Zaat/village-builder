@@ -100,3 +100,49 @@ duplicated-sim bundle. The worker is now a transport change, not
 a rewrite — shipped when a device shows step dominating at play
 speeds, or when the mirror question gets a measured answer worth
 its complexity.
+
+## Update — v0.80.0: shipped behind a toggle, in the narrow shape
+
+The ship attempt ran against a stated decision rule
+(`tools/v080-measure.ts`): orders lose nothing, saves fixed-point
+byte-stable, mirror spike bounded and rare, bundle opt-in-only,
+worker death falls back to the intact mirror. All five held, so
+worker fast-forward shipped — deliberately narrower than "the
+worker owns the town":
+
+- **Toggle off by default** (Settings, device-local). Even on, it
+  engages only at 8× and faster in the 3D view. Play speeds stay
+  on the main thread (v0.69.0 measured them fine there) and the
+  2D map, which reads the world rather than the frame, stands
+  the worker down.
+- **The mirror stays authoritative.** Orders apply to it
+  synchronously through the v0.79.0 bus and forward FIFO to the
+  worker's copy; panels, saves, undo and export read the mirror.
+  Snapshots sync the mirror forward every 1s (under 450 folk) or
+  2s (450+) and are adopted only at equal epoch and matching
+  world identity, so a sync can never rewind an order or land
+  over a freshly loaded town. The measured tax: deserialize
+  ~6ms at 450 folk, ~8–9ms at 720, once per sync, during
+  fast-forward only; serialize is paid by the worker.
+- **Drain and fallback.** Slowing down, pausing or switching to
+  2D drains: final snapshot adopted, then the main thread steps.
+  Lifecycle (slot load, new village, undo, advance-to) stands
+  the worker down immediately. Spawn refusal, worker error,
+  a refused command (copy drifted), or a drain timeout all
+  return stepping to the intact mirror with the reason named
+  under the toggle. At worst, unsynced fast-forward replays at
+  main-thread pace; no order and no save is ever at risk.
+- **Bundle.** The worker source (737KB minified, 252KB gzip) is
+  generated at build time from the game's own sim and fetched
+  through a server action only on first engage. A lazy client
+  import was tried first and measured inlining the whole second
+  sim into the page bundle (the SDK build has no splitting) —
+  that is why it lives server-side. The public single file
+  carries none of it; there the toggle reports the main thread,
+  like AI deliberation.
+- **Honest rate.** On the shared-core build VM the worker
+  delivered 20.3 sim-s/s at 719 folk against ~27 main-thread —
+  contention, not a phone number. The worker's gift is the
+  frame: stepping stops competing with the draw. The dial names
+  the delivered rate on the player's own device either way, and
+  widening engagement waits for that evidence.
