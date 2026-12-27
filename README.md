@@ -93,7 +93,7 @@ On every age advance, the old quarter upgrades to the new age's standard — gen
 - **Drag to pan, pinch or wheel to zoom** — Valley, Town, Street, and Close-up views; Valley zoom fits the whole 96×64 valley at once. A fullscreen button fills the screen with the map.
 - **Speed is a slider, not a switch** — a continuous ¼× to 32× Max, in fine detents, with 1× / 2× / 4× / Max chips. The top of the range runs as fast as the device honestly can.
 - **Tap anything** — a villager for their story, orders, and a chat; a building for its hit points, condition, what damaged it last, and its history.
-- **Keyboard** — arrows/WASD pan, Q/E zoom, Space pauses, 1–4 speed, letter keys jump to panels, F finds a villager, `?` lists every shortcut.
+- **Keyboard** — arrows/WASD pan (camera-relative in 3D), Q/E zoom, Space pauses, 1–7 reach the whole speed dial (0 pauses, [ ] step it), Home centres, U undoes, O cycles map overlays, letter keys jump to panels, F finds a villager, `?` lists every shortcut.
 - **Photo mode** — hide the interface for a clean view, with high-resolution capture that steps down to fit the device instead of failing silently.
 
 ## The town explains itself
