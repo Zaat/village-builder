@@ -8,7 +8,7 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![The town standing up in 3D — Winter Lights festival in the streets](docs/screenshots/hero-3d-town.jpg)
 
-*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, the town filling the frame under one slim line — day, age, folk, belief — with stores and Next as quiet chips and every control in the thumb bar below, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.85.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
+*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, the town filling the frame under one slim line — day, age, folk, belief — with stores and Next as quiet chips and every control in the thumb bar below, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.86.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
 
 ![Festival day in the 3D view — bunting and lanterns over the plaza](docs/screenshots/hero-3d-festival.jpg)
 
@@ -16,11 +16,11 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![The whole valley at Valley zoom — floating island, cloud sea, neighbour banners at the rim](docs/screenshots/hero-3d-valley.jpg)
 
-*Valley zoom: the town on its floating island — rock keel, cloud sea, drifting islets, neighbour camps flying their banners at the rim.*
+*Valley zoom: the town on its floating island — rock keel, cloud sea, drifting islets, neighbour camps flying their banners at the rim. Pan and turn freely: every edge and corner of the map can be brought to the middle of the frame, rim and waterfalls in shot, however the valley is rotated.*
 
 ![Space Age at night — lit windows, sky dome and moon](docs/screenshots/hero-3d-space-night.jpg)
 
-*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.85.0 benchmark set), not staged scenes.*
+*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.86.0 benchmark set), not staged scenes.*
 
 ---
 
