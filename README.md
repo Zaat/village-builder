@@ -8,7 +8,7 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![The town standing up in 3D — Winter Lights festival in the streets](docs/screenshots/hero-3d-town.jpg)
 
-*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, the town filling the frame under one slim line — day, age, folk, belief — with stores and Next as quiet chips and every control in the thumb bar below, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.87.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
+*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, the town filling the frame under one slim line — day, age, folk, belief — with stores and Next as quiet chips and every control in the thumb bar below, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.88.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
 
 ![Festival day in the 3D view — bunting and lanterns over the plaza](docs/screenshots/hero-3d-festival.jpg)
 
@@ -20,7 +20,7 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![Space Age at night — lit windows, sky dome and moon](docs/screenshots/hero-3d-space-night.jpg)
 
-*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.87.0 benchmark set), not staged scenes.*
+*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.88.0 benchmark set), not staged scenes.*
 
 ---
 
@@ -58,6 +58,8 @@ The town as it stands, and as it was. Every screenshot below is an audit capture
 
 **People with minds of their own.** Villagers have roles, personalities, skills that grow with use, backstories, desires, and opinions that shift. They form friendships and feuds, partner up, raise children, grow old, and are remembered after they die. Fourteen one-of-a-kind callings — Mayor, Hero, Troublemaker, Pyro, Priest, Doctor, Wanderer, Inventor, Romantic, Artist, Musician, Crafter, Knight, Archer — each with their own speech, habits, and signature moments.
 
+**A town that socialises.** Festivals are danced and drunk, not just attended: folk dance in rings and with partners, drink at the tavern with a mug in hand, chat in speech bubbles over their heads — and rarely, where a feud and a drink meet, brawl, with bruises and gossip to follow. Walls are reviewed the same way: a line that guards the town stands, freestanding stubs that guard nothing are taken down by folk and their stone stacked back in the stores.
+
 **Ideas are alive, not a currency.** Ideas are born in chats, work, and debates. Discuss one to keep it fresh, vote to use it, save it in writing — or let it fade and be forgotten. Research is a pursuit whose momentum fades if it stalls, and the council pursues it under a chosen philosophy, within the limits of scholar capacity, rising costs, and missing inputs. Knowledge can even be lost.
 
 **Real AI deliberation.** The council genuinely debates: a server action runs model inference over the live village state, and villagers argue in character, develop ideas, and decide what to build and who to spend time with. You can convene the village yourself, or let it deliberate roughly daily on its own.
@@ -86,7 +88,7 @@ The town as it stands, and as it was. Every screenshot below is an audit capture
 
 On every age advance, the old quarter upgrades to the new age's standard — genuinely better stats, not just a new look — oldest buildings first, so the town's history stays readable.
 
-**Defense, from watchtower to laser:** Watchtower → Cannon → Gun → Rocket → Tesla → Laser, with walls and gates that carry real hit points, a Defense panel, and a garrison that answers raids.
+**Defense, from watchtower to laser:** Watchtower → Cannon → Gun → Rocket → Tesla → Laser, with walls and gates that carry real hit points, a Defense panel that also reports the town's wall review (useless segments cleared, stone recovered), and a garrison that answers raids.
 
 ## Watch, or take over
 
