@@ -8,7 +8,7 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![The town standing up in 3D — Winter Lights festival in the streets](docs/screenshots/hero-3d-town.jpg)
 
-*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, the town filling the frame under one slim line — day, age, folk, belief — with stores and Next as quiet chips and every control in the thumb bar below, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.86.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
+*Winter, Day 70 — the 3D view at Town zoom: 509 folk, Industrial Age, the town filling the frame under one slim line — day, age, folk, belief — with stores and Next as quiet chips and every control in the thumb bar below, windows lit amber through the short day, packed-snow streets through the drifts. A scripted capture of the synthetic fixture town (v0.87.0), not a staged scene. New players meet the town standing up like this; the flat map is one tap back. Drag and the valley follows your hand — twist two fingers to turn it, double-tap to fly in and back; Settings can invert the drag directions.*
 
 ![Festival day in the 3D view — bunting and lanterns over the plaza](docs/screenshots/hero-3d-festival.jpg)
 
@@ -20,7 +20,7 @@ Mostly you watch. Your villagers chop, mine, farm, trade, argue, fall in love, a
 
 ![Space Age at night — lit windows, sky dome and moon](docs/screenshots/hero-3d-space-night.jpg)
 
-*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.86.0 benchmark set), not staged scenes.*
+*Space Age, deep night: lit windows haloing, the sky dome and moon over the town that reached orbit. All four are scripted captures of the synthetic fixture towns (v0.87.0 benchmark set), not staged scenes.*
 
 ---
 
@@ -93,7 +93,7 @@ On every age advance, the old quarter upgrades to the new age's standard — gen
 - **Drag to pan, pinch or wheel to zoom** — Valley, Town, Street, and Close-up views; Valley zoom fits the whole 96×64 valley at once. A fullscreen button fills the screen with the map.
 - **Speed is a slider, not a switch** — a continuous ¼× to 32× Max, in fine detents, with 1× / 2× / 4× / Max chips. The top of the range runs as fast as the device honestly can, and the dial names the delivered rate when it falls short. In the full game, an experimental Settings toggle hands 8× and faster in the 3D view to a worker thread, so fast-forward stops competing with the frame; your town, orders and saves stay on the main thread, a brief dip below 8× keeps it engaged while pausing or leaving 3D hands stepping back at once, and any worker stumble simply hands stepping back with the reason named. (The public single file does not carry the worker — fast-forward there stays on the main thread.)
 - **Tap anything** — a villager for their story, orders, and a chat; a building for its hit points, condition, what damaged it last, and its history.
-- **Keyboard** — arrows/WASD pan (camera-relative in 3D), Q/E zoom, Space pauses, 1–7 reach the whole speed dial (0 pauses, [ ] step it), Home centres, U undoes, O cycles map overlays, letter keys jump to panels, F finds a villager, arrows nudge an aimed god power or building and Enter confirms it, `?` lists every shortcut.
+- **Keyboard** — arrows/WASD pan (camera-relative in 3D), Q/E rotate the 3D valley (Shift steps 30°; on the flat map they step zooms), PageUp/PageDown tilt, +/− zoom, Space pauses, 1–7 reach the whole speed dial (0 pauses, [ ] step it), Home centres, U undoes, O cycles map overlays, letter keys jump to panels, F finds a villager, arrows nudge an aimed god power or building and Enter confirms it, `?` lists every shortcut.
 - **Photo mode** — hide the interface for a clean view, with high-resolution capture that steps down to fit the device instead of failing silently.
 
 ## The town explains itself
